@@ -1,0 +1,6 @@
+# Sitio estático: sin comando de build.
+# Si un commit solo cambia videos temporales en r/ (los que usa el publicador de Reels),
+# Netlify no publica de nuevo y no gasta créditos.
+[build]
+  publish = "."
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)r/'"
